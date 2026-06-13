@@ -1,7 +1,14 @@
 import { ChatContext, ChatContextProvider } from '@/app/chat-context';
+import { getCurrentUser } from '@/client/api/auth';
+import { apiInterceptors } from '@/client/api/tools/interceptors';
 import SideBar from '@/components/layout/side-bar';
 import FloatHelper from '@/new-components/layout/FloatHelper';
-import { STORAGE_LANG_KEY, STORAGE_USERINFO_KEY, STORAGE_USERINFO_VALID_TIME_KEY } from '@/utils/constants/index';
+import {
+  STORAGE_LANG_KEY,
+  STORAGE_TOKEN_KET,
+  STORAGE_USERINFO_KEY,
+  STORAGE_USERINFO_VALID_TIME_KEY,
+} from '@/utils/constants/index';
 import { App, ConfigProvider, MappingAlgorithm, theme } from 'antd';
 import enUS from 'antd/locale/en_US';
 import zhCN from 'antd/locale/zh_CN';
@@ -9,7 +16,7 @@ import classNames from 'classnames';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import '../app/i18n';
 import '../nprogress.css';
@@ -58,39 +65,46 @@ function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const [isLogin, setIsLogin] = useState(false);
 
   const router = useRouter();
+  const isPublicRoute = router.pathname.startsWith('/share') || router.pathname === '/login';
 
   // 登录检测
-  const handleAuth = async () => {
-    setIsLogin(false);
-    // 如果已有登录信息，直接展示首页
-    // if (localStorage.getItem(STORAGE_USERINFO_KEY)) {
-    //   setIsLogin(true);
-    //   return;
-    // }
-
-    // MOCK User info
-    const user = {
-      user_channel: `dbgpt`,
-      user_no: `001`,
-      nick_name: `dbgpt`,
-    };
-    if (user) {
-      localStorage.setItem(STORAGE_USERINFO_KEY, JSON.stringify(user));
-      localStorage.setItem(STORAGE_USERINFO_VALID_TIME_KEY, Date.now().toString());
+  const handleAuth = useCallback(async () => {
+    if (isPublicRoute) {
       setIsLogin(true);
+      return;
     }
-  };
+
+    setIsLogin(false);
+    const token = localStorage.getItem(STORAGE_TOKEN_KET);
+    if (!token) {
+      router.replace(`/login?redirect=${encodeURIComponent(router.asPath)}`);
+      return;
+    }
+
+    const [err, user] = await apiInterceptors(getCurrentUser(), '*');
+    if (err || !user) {
+      localStorage.removeItem(STORAGE_TOKEN_KET);
+      localStorage.removeItem(STORAGE_USERINFO_KEY);
+      localStorage.removeItem(STORAGE_USERINFO_VALID_TIME_KEY);
+      router.replace(`/login?redirect=${encodeURIComponent(router.asPath)}`);
+      return;
+    }
+
+    localStorage.setItem(STORAGE_USERINFO_KEY, JSON.stringify(user));
+    localStorage.setItem(STORAGE_USERINFO_VALID_TIME_KEY, Date.now().toString());
+    setIsLogin(true);
+  }, [isPublicRoute, router]);
 
   useEffect(() => {
     handleAuth();
-  }, []);
+  }, [handleAuth]);
 
-  if (!isLogin && !router.pathname.startsWith('/share')) {
+  if (!isLogin && !isPublicRoute) {
     return null;
   }
 
   const renderContent = () => {
-    if (router.pathname.includes('mobile') || router.pathname.startsWith('/share')) {
+    if (router.pathname === '/login' || router.pathname.includes('mobile') || router.pathname.startsWith('/share')) {
       return <>{children}</>;
     }
     return (

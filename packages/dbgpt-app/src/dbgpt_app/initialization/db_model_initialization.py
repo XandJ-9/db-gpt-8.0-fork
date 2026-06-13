@@ -12,6 +12,14 @@ from dbgpt_serve.agent.app.recommend_question.recommend_question import (
 )
 from dbgpt_serve.agent.hub.db.my_plugin_db import MyPluginEntity
 from dbgpt_serve.agent.hub.db.plugin_hub_db import PluginHubEntity
+from dbgpt_serve.auth.models import (
+    AuthAuditLogEntity,
+    AuthPermissionEntity,
+    AuthRoleEntity,
+    AuthRolePermissionEntity,
+    AuthUserEntity,
+    AuthUserRoleEntity,
+)
 from dbgpt_serve.datasource.manages.connect_config_db import ConnectConfigEntity
 from dbgpt_serve.evaluate.db.benchmark_db import BenchmarkSummaryEntity
 from dbgpt_serve.file.models.models import ServeEntity as FileServeEntity
@@ -40,4 +48,10 @@ _MODELS = [
     FlowVariableEntity,
     BenchmarkSummaryEntity,
     ShareLinkEntity,
+    AuthUserEntity,
+    AuthRoleEntity,
+    AuthPermissionEntity,
+    AuthUserRoleEntity,
+    AuthRolePermissionEntity,
+    AuthAuditLogEntity,
 ]

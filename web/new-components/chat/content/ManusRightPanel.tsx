@@ -2,6 +2,7 @@ import { CodePreview } from '@/components/chat/chat-content/code-preview';
 import markdownComponents, { markdownPlugins, preprocessLaTeX } from '@/components/chat/chat-content/config';
 import AdvancedChart, { createChartConfig } from '@/new-components/charts';
 import MarkDownContext from '@/new-components/common/MarkdownContext';
+import { getAuthHeaders } from '@/utils/auth';
 import {
   AppstoreOutlined,
   BarChartOutlined,
@@ -1158,6 +1159,9 @@ const SkillCardRenderer: React.FC<{
         const base = process.env.API_BASE_URL || '';
         const res = await fetch(
           `${base}/api/v1/skills/detail?skill_name=${encodeURIComponent(skillName)}&file_path=${encodeURIComponent(skillName)}`,
+          {
+            headers: getAuthHeaders(),
+          },
         );
         const json = await res.json();
         if (json.success && json.data) {
@@ -1188,6 +1192,9 @@ const SkillCardRenderer: React.FC<{
         const filePath = `${skillName}/${fileKey}`;
         const res = await fetch(
           `${base}/api/v1/skills/detail?skill_name=${encodeURIComponent(skillName)}&file_path=${encodeURIComponent(filePath)}`,
+          {
+            headers: getAuthHeaders(),
+          },
         );
         const json = await res.json();
         if (json.success && json.data) {
@@ -1204,7 +1211,9 @@ const SkillCardRenderer: React.FC<{
     try {
       setDownloading(true);
       const base = process.env.API_BASE_URL || '';
-      const res = await fetch(`${base}/api/v1/agent/skills/download?skill_name=${encodeURIComponent(skillName)}`);
+      const res = await fetch(`${base}/api/v1/agent/skills/download?skill_name=${encodeURIComponent(skillName)}`, {
+        headers: getAuthHeaders(),
+      });
       if (!res.ok) throw new Error('Download failed');
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
@@ -1228,7 +1237,7 @@ const SkillCardRenderer: React.FC<{
       setIsAdded(true);
       message.success(t('skill_added_success', { skillName }));
     }
-  }, [skillName, isAdded]);
+  }, [skillName, isAdded, t]);
 
   const displayName = detailData?.metadata?.name || detailData?.skill_name || skillName;
   const description = detailData?.metadata?.description || '';
@@ -1451,7 +1460,7 @@ const ManusRightPanel: React.FC<ManusRightPanelProps> = ({
   onRerun,
   onShare,
   terminalTitle,
-  onCollapse,
+  onCollapse: _onCollapse,
   artifacts,
   onArtifactClick,
   panelView: controlledPanelView,
@@ -1762,7 +1771,9 @@ const ManusRightPanel: React.FC<ManusRightPanelProps> = ({
       <div
         className={classNames(
           'flex-1 overflow-y-auto flex flex-col min-h-0',
-          panelView === 'html-preview' || panelView === 'image-preview' || panelView === 'skill-preview' ? 'p-0' : 'p-5 space-y-4',
+          panelView === 'html-preview' || panelView === 'image-preview' || panelView === 'skill-preview'
+            ? 'p-0'
+            : 'p-5 space-y-4',
         )}
       >
         {panelView === 'skill-preview' && skillName ? (

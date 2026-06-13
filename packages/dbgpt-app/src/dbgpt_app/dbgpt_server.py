@@ -54,6 +54,8 @@ system_app = SystemApp(app)
 
 def mount_routers(app: FastAPI):
     """Lazy import to avoid high time cost"""
+    from dbgpt_serve.auth.admin_api import router as auth_admin_router
+    from dbgpt_serve.auth.api import router as auth_router
     from dbgpt_app.knowledge.api import router as knowledge_router
     from dbgpt_app.openapi.api_v1.agentic_data_api import router as agentic_data_api
     from dbgpt_app.openapi.api_v1.api_v1 import router as api_v1
@@ -69,6 +71,8 @@ def mount_routers(app: FastAPI):
     from dbgpt_serve.agent.app.controller import router as gpts_v1
     from dbgpt_serve.agent.app.endpoints import router as app_v2
 
+    app.include_router(auth_router, prefix="/api", tags=["Auth"])
+    app.include_router(auth_admin_router, prefix="/api", tags=["AuthAdmin"])
     app.include_router(api_v1, prefix="/api", tags=["Chat"])
     app.include_router(api_v2, prefix="/api", tags=["ChatV2"])
     app.include_router(api_editor_route_v1, prefix="/api", tags=["Editor"])

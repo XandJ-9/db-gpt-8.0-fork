@@ -32,6 +32,9 @@ export const apiInterceptors = <T = any, D = any>(
       return [null, data.data, data, response];
     })
     .catch<FailedTuple<T, D>>((err: Error | AxiosError<T, D>) => {
+      if (ignoreCodes === '*') {
+        return [err, null, null, null];
+      }
       let errMessage = err.message;
       if (err instanceof AxiosError) {
         try {

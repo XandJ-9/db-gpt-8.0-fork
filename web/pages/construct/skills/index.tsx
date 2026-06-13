@@ -1,5 +1,6 @@
 import MarkDownContext from '@/new-components/common/MarkdownContext';
 import ConstructLayout from '@/new-components/layout/Construct';
+import { getAuthHeaders } from '@/utils/auth';
 import axios from '@/utils/ctx-axios';
 import {
   CloseOutlined,
@@ -236,6 +237,7 @@ function Skills() {
       try {
         const res = await fetch(`${process.env.API_BASE_URL ?? ''}/api/v1/skills/upload`, {
           method: 'POST',
+          headers: getAuthHeaders(),
           body: formData,
         });
         const json = await res.json();

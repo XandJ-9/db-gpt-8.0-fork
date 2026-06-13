@@ -13,6 +13,7 @@ import ManusRightPanel, {
   PanelView,
 } from '@/new-components/chat/content/ManusRightPanel';
 import { MessagePart, ToolPart, ToolStatus } from '@/new-components/chat/content/OpenCodeSessionTurn';
+import { getAuthHeaders } from '@/utils/auth';
 import axios from '@/utils/ctx-axios';
 import { sendSpacePostRequest } from '@/utils/request';
 import {
@@ -1148,7 +1149,9 @@ const Playground: NextPage = () => {
           // Download via backend file download endpoint (for agent-created files)
           const downloadUrl = `${process.env.API_BASE_URL || ''}/api/v1/agent/files/download?file_path=${encodeURIComponent(filePath)}`;
           try {
-            const resp = await fetch(downloadUrl);
+            const resp = await fetch(downloadUrl, {
+              headers: getAuthHeaders(),
+            });
             if (!resp.ok) {
               const errData = await resp.json().catch(() => ({}));
               message.warning(errData.detail || '文件暂不可下载');
@@ -1527,6 +1530,7 @@ const Playground: NextPage = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...getAuthHeaders(),
         },
         body: JSON.stringify({
           conv_uid: currentConvId,
@@ -2394,6 +2398,9 @@ const Playground: NextPage = () => {
                             const base = process.env.API_BASE_URL || '';
                             const res = await fetch(
                               `${base}/api/v1/agent/skills/download?skill_name=${encodeURIComponent(skillName)}`,
+                              {
+                                headers: getAuthHeaders(),
+                              },
                             );
                             if (!res.ok) throw new Error('Download failed');
                             const blob = await res.blob();

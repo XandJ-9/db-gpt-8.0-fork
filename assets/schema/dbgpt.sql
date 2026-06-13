@@ -580,6 +580,100 @@ CREATE TABLE `share_links` (
   KEY `ix_share_links_conv_uid` (`conv_uid`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Conversation share link table';
 
+-- Local login users
+CREATE TABLE IF NOT EXISTS `dbgpt_user`
+(
+    `id`            int          NOT NULL AUTO_INCREMENT COMMENT 'Auto increment id',
+    `user_id`       varchar(64)  NOT NULL COMMENT 'User id',
+    `username`      varchar(128) NOT NULL COMMENT 'Login name',
+    `password_hash` varchar(256) NOT NULL COMMENT 'Password hash',
+    `role`          varchar(32)  NOT NULL DEFAULT 'normal' COMMENT 'User role',
+    `nick_name`     varchar(128) DEFAULT NULL COMMENT 'Display name',
+    `real_name`     varchar(128) DEFAULT NULL COMMENT 'Real name',
+    `email`         varchar(255) DEFAULT NULL COMMENT 'Email',
+    `avatar_url`    varchar(512) DEFAULT NULL COMMENT 'Avatar url',
+    `is_active`     tinyint(1)   NOT NULL DEFAULT 1 COMMENT 'Active user',
+    `is_superuser`  tinyint(1)   NOT NULL DEFAULT 0 COMMENT 'Super administrator',
+    `gmt_created`   TIMESTAMP    DEFAULT CURRENT_TIMESTAMP COMMENT 'Creation time',
+    `gmt_modified`  TIMESTAMP    DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Update time',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_dbgpt_user_username` (`username`),
+    UNIQUE KEY `uk_dbgpt_user_user_id` (`user_id`),
+    KEY `ix_dbgpt_user_user_id` (`user_id`),
+    KEY `ix_dbgpt_user_username` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Local login user table';
+
+CREATE TABLE IF NOT EXISTS `dbgpt_role`
+(
+    `id`           int          NOT NULL AUTO_INCREMENT COMMENT 'Auto increment id',
+    `role_code`    varchar(64)  NOT NULL COMMENT 'Role code',
+    `role_name`    varchar(128) NOT NULL COMMENT 'Role name',
+    `description`  varchar(512) DEFAULT NULL COMMENT 'Description',
+    `is_builtin`   tinyint(1)   NOT NULL DEFAULT 0 COMMENT 'Builtin role',
+    `gmt_created`  TIMESTAMP    DEFAULT CURRENT_TIMESTAMP COMMENT 'Creation time',
+    `gmt_modified` TIMESTAMP    DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Update time',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_dbgpt_role_code` (`role_code`),
+    KEY `ix_dbgpt_role_role_code` (`role_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RBAC role table';
+
+CREATE TABLE IF NOT EXISTS `dbgpt_permission`
+(
+    `id`              int          NOT NULL AUTO_INCREMENT COMMENT 'Auto increment id',
+    `permission_code` varchar(128) NOT NULL COMMENT 'Permission code',
+    `permission_name` varchar(128) NOT NULL COMMENT 'Permission name',
+    `resource`        varchar(64)  NOT NULL COMMENT 'Resource',
+    `action`          varchar(64)  NOT NULL COMMENT 'Action',
+    `description`     varchar(512) DEFAULT NULL COMMENT 'Description',
+    `is_builtin`      tinyint(1)   NOT NULL DEFAULT 0 COMMENT 'Builtin permission',
+    `gmt_created`     TIMESTAMP    DEFAULT CURRENT_TIMESTAMP COMMENT 'Creation time',
+    `gmt_modified`    TIMESTAMP    DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Update time',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_dbgpt_permission_code` (`permission_code`),
+    KEY `ix_dbgpt_permission_permission_code` (`permission_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RBAC permission table';
+
+CREATE TABLE IF NOT EXISTS `dbgpt_user_role`
+(
+    `id`          int         NOT NULL AUTO_INCREMENT COMMENT 'Auto increment id',
+    `user_id`     varchar(64) NOT NULL COMMENT 'User id',
+    `role_code`   varchar(64) NOT NULL COMMENT 'Role code',
+    `gmt_created` TIMESTAMP   DEFAULT CURRENT_TIMESTAMP COMMENT 'Creation time',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_dbgpt_user_role` (`user_id`, `role_code`),
+    KEY `ix_dbgpt_user_role_user_id` (`user_id`),
+    KEY `ix_dbgpt_user_role_role_code` (`role_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RBAC user-role relation table';
+
+CREATE TABLE IF NOT EXISTS `dbgpt_role_permission`
+(
+    `id`              int          NOT NULL AUTO_INCREMENT COMMENT 'Auto increment id',
+    `role_code`       varchar(64)  NOT NULL COMMENT 'Role code',
+    `permission_code` varchar(128) NOT NULL COMMENT 'Permission code',
+    `gmt_created`     TIMESTAMP    DEFAULT CURRENT_TIMESTAMP COMMENT 'Creation time',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_dbgpt_role_permission` (`role_code`, `permission_code`),
+    KEY `ix_dbgpt_role_permission_role_code` (`role_code`),
+    KEY `ix_dbgpt_role_permission_permission_code` (`permission_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RBAC role-permission relation table';
+
+CREATE TABLE IF NOT EXISTS `dbgpt_audit_log`
+(
+    `id`               int          NOT NULL AUTO_INCREMENT COMMENT 'Auto increment id',
+    `operator_user_id` varchar(64)  DEFAULT NULL COMMENT 'Operator user id',
+    `action`           varchar(128) NOT NULL COMMENT 'Action',
+    `resource`         varchar(128) NOT NULL COMMENT 'Resource',
+    `resource_id`      varchar(128) DEFAULT NULL COMMENT 'Resource id',
+    `detail`           text         DEFAULT NULL COMMENT 'Detail',
+    `ip`               varchar(64)  DEFAULT NULL COMMENT 'Client ip',
+    `user_agent`       varchar(512) DEFAULT NULL COMMENT 'User agent',
+    `gmt_created`      TIMESTAMP    DEFAULT CURRENT_TIMESTAMP COMMENT 'Creation time',
+    PRIMARY KEY (`id`),
+    KEY `ix_dbgpt_audit_log_operator_user_id` (`operator_user_id`),
+    KEY `ix_dbgpt_audit_log_action` (`action`),
+    KEY `ix_dbgpt_audit_log_resource` (`resource`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Administration audit log table';
+
 
 CREATE
 DATABASE IF NOT EXISTS EXAMPLE_1;

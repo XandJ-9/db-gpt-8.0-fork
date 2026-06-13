@@ -11,6 +11,7 @@ import useUser from '@/hooks/use-user';
 import ModelIcon from '@/new-components/chat/content/ModelIcon';
 import { DebugParams, OperatePromptParams } from '@/types/prompt';
 import { getUserId } from '@/utils';
+import { getAuthHeaders } from '@/utils/auth';
 import { HEADER_USER_ID_KEY } from '@/utils/constants/index';
 import { LeftOutlined } from '@ant-design/icons';
 import { EventStreamContentType, fetchEventSource } from '@microsoft/fetch-event-source';
@@ -256,6 +257,7 @@ const AddOrEditPrompt: React.FC = () => {
           headers: {
             'Content-Type': 'application/json',
             [HEADER_USER_ID_KEY]: getUserId() ?? '',
+            ...getAuthHeaders(),
           },
           body: JSON.stringify(params),
           openWhenHidden: true,

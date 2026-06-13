@@ -1,5 +1,5 @@
 import { getUserId } from '@/utils';
-import { HEADER_USER_ID_KEY } from '@/utils/constants/index';
+import { HEADER_USER_ID_KEY, STORAGE_TOKEN_KET } from '@/utils/constants/index';
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 
 export type ResponseType<T = any> = {
@@ -44,6 +44,10 @@ ins.interceptors.request.use(request => {
     request.timeout = isLongTimeApi ? 60000 : 100000;
   }
   request.headers.set(HEADER_USER_ID_KEY, getUserId());
+  const token = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_TOKEN_KET) : null;
+  if (token) {
+    request.headers.set('Authorization', `Bearer ${token}`);
+  }
   return request;
 });
 
@@ -80,6 +84,7 @@ export const DELETE = <Params = any, Response = any, D = any>(
 };
 
 export * from './app';
+export * from './auth';
 export * from './chat';
 export * from './evaluate';
 export * from './flow';

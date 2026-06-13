@@ -1,6 +1,7 @@
 import { ChatContext } from '@/app/chat-context';
 import i18n from '@/app/i18n';
 import { getUserId } from '@/utils';
+import { getAuthHeaders } from '@/utils/auth';
 import { HEADER_USER_ID_KEY } from '@/utils/constants/index';
 import { EventStreamContentType, fetchEventSource } from '@microsoft/fetch-event-source';
 import { message } from 'antd';
@@ -54,6 +55,7 @@ const useChat = ({ queryAgentURL = '/api/v1/chat/completions', app_code }: Props
           headers: {
             'Content-Type': 'application/json',
             [HEADER_USER_ID_KEY]: getUserId() ?? '',
+            ...getAuthHeaders(),
           },
           body: JSON.stringify(params),
           signal: ctrl ? ctrl.signal : null,

@@ -4,6 +4,7 @@ import useUser from '@/hooks/use-user';
 import { IApp } from '@/types/app';
 import { ChatHistoryResponse } from '@/types/chat';
 import { getUserId } from '@/utils';
+import { getAuthHeaders } from '@/utils/auth';
 import { HEADER_USER_ID_KEY } from '@/utils/constants/index';
 import { EventStreamContentType, fetchEventSource } from '@microsoft/fetch-event-source';
 import { useRequest } from 'ahooks';
@@ -240,6 +241,7 @@ const MobileChat: React.FC = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...getAuthHeaders(),
           [HEADER_USER_ID_KEY]: getUserId() ?? '',
         },
         signal: ctrl.current.signal,

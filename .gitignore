@@ -162,6 +162,8 @@ thirdparty
 # dependencies
 /web/node_modules
 /web/yarn.lock
+/web-admin/node_modules
+/web-admin/dist
 
 .idea
 # Frontend build artifacts

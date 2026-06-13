@@ -8,6 +8,7 @@
 import { MessagePart, ToolPart } from '@/new-components/chat/content/OpenCodeSessionTurn';
 import { ChatHistoryResponse } from '@/types/chat';
 import { ReActSSEState, createReActSSEState, parseSSELine } from '@/utils/react-sse-parser';
+import { getAuthHeaders } from '@/utils/auth';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface ReActChatRequest {
@@ -176,6 +177,7 @@ export function useReActAgentChat(options: UseReActAgentChatOptions = {}): UseRe
           headers: {
             'Content-Type': 'application/json',
             Accept: 'text/event-stream',
+            ...getAuthHeaders(),
           },
           body: JSON.stringify(request),
           signal: abortControllerRef.current.signal,

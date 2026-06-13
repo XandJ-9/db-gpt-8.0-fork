@@ -7,6 +7,7 @@
 
 import { MessagePart, ReasoningPart, ToolPart } from '@/new-components/chat/content/OpenCodeSessionTurn';
 import { ReActSSEState, createReActSSEState, parseSSELine } from '@/utils/react-sse-parser';
+import { getAuthHeaders } from '@/utils/auth';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface ReActAgentRequest {
@@ -156,6 +157,7 @@ export function useReActAgent(options: UseReActAgentOptions = {}): UseReActAgent
           headers: {
             'Content-Type': 'application/json',
             Accept: 'text/event-stream',
+            ...getAuthHeaders(),
           },
           body: JSON.stringify(request),
           signal: abortControllerRef.current.signal,

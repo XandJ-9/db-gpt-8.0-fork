@@ -1,0 +1,407 @@
+:root {
+  color: #172033;
+  background: #f5f7fb;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1080px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.loginPage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background:
+    linear-gradient(135deg, rgba(34, 91, 198, 0.08), transparent 34%),
+    #f5f7fb;
+}
+
+.loginPanel {
+  width: 380px;
+  padding: 32px;
+  border: 1px solid #e3e8f2;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(23, 32, 51, 0.08);
+}
+
+.brandMark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #fff;
+  background: #2156c4;
+}
+
+.loginPanel h1 {
+  margin: 20px 0 6px;
+  font-size: 24px;
+}
+
+.loginPanel p {
+  margin: 0 0 24px;
+  color: #657086;
+}
+
+.loginPanel label,
+.inlineForm label {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: #3f485a;
+  font-size: 14px;
+}
+
+input,
+select {
+  height: 38px;
+  border: 1px solid #ccd4e2;
+  border-radius: 6px;
+  padding: 0 12px;
+  color: #172033;
+  background: #fff;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #2156c4;
+  box-shadow: 0 0 0 3px rgba(33, 86, 196, 0.12);
+}
+
+.primaryButton,
+.ghostButton {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 6px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+}
+
+.primaryButton {
+  color: #fff;
+  background: #2156c4;
+}
+
+.ghostButton {
+  color: #25324a;
+  background: #fff;
+  border-color: #d8dfeb;
+}
+
+.errorText {
+  margin: 12px 0;
+  padding: 10px 12px;
+  color: #9b1c1c;
+  background: #fff1f1;
+  border: 1px solid #ffd1d1;
+  border-radius: 6px;
+}
+
+.adminLayout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+.sidebar {
+  padding: 20px 16px;
+  color: #d8e1f7;
+  background: #172033;
+}
+
+.sidebarBrand {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 26px;
+}
+
+.sidebar nav button {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 12px;
+  color: #c8d2e8;
+  background: transparent;
+  text-align: left;
+}
+
+.sidebar nav button.active,
+.sidebar nav button:hover {
+  color: #fff;
+  background: #25324a;
+}
+
+.content {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 64px 1fr;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid #e3e8f2;
+}
+
+.topbar div {
+  display: grid;
+  gap: 2px;
+}
+
+.topbar span,
+.viewHeader p,
+td span {
+  color: #657086;
+  font-size: 13px;
+}
+
+.view {
+  padding: 24px;
+}
+
+.viewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.viewHeader h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.viewHeader p {
+  margin: 0;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #d8dfeb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.searchBox input {
+  width: 220px;
+  border: 0;
+  box-shadow: none;
+}
+
+.searchBox button {
+  height: 32px;
+  border: 0;
+  border-radius: 5px;
+  padding: 0 12px;
+  color: #fff;
+  background: #25324a;
+}
+
+.inlineForm,
+.roleCreate {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 180px 96px;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #e3e8f2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.roleCreate {
+  grid-template-columns: 1fr 1fr 120px;
+}
+
+.tableCard,
+.permissionPanel,
+.roleList {
+  border: 1px solid #e3e8f2;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid #edf1f7;
+}
+
+th {
+  color: #657086;
+  background: #f8fafd;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+td:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #d8dfeb;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.statusOn,
+.statusOff {
+  height: 28px;
+  border-radius: 999px;
+  padding: 0 12px;
+  border: 0;
+}
+
+.statusOn {
+  color: #17613a;
+  background: #e8f8ef;
+}
+
+.statusOff {
+  color: #9b1c1c;
+  background: #fff1f1;
+}
+
+.tableEmpty {
+  padding: 30px;
+  color: #657086;
+  text-align: center;
+}
+
+.splitView {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+}
+
+.roleList {
+  display: grid;
+  padding: 8px;
+}
+
+.roleList button {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+}
+
+.roleList button.selected,
+.roleList button:hover {
+  background: #edf3ff;
+}
+
+.roleList span {
+  color: #657086;
+  font-size: 13px;
+}
+
+.permissionPanel {
+  padding: 18px;
+}
+
+.permissionGroup {
+  padding: 16px 0;
+  border-top: 1px solid #edf1f7;
+}
+
+.permissionGroup h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.permissionGroup div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.permissionGroup label {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #e3e8f2;
+  border-radius: 6px;
+}
+
+.permissionGroup input {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+
+.permissionGroup small {
+  grid-column: 2;
+  color: #657086;
+}

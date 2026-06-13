@@ -207,3 +207,6 @@ test_docs
 .qoder/
 .qwencode/
 .sisyphus/
+
+
+packages/dbgpt-app/src/dbgpt_app/static/**

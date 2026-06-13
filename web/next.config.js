@@ -2,7 +2,12 @@
 const CopyPlugin = require("copy-webpack-plugin");
 const MonacoWebpackPlugin = require("monaco-editor-webpack-plugin");
 const path = require("path");
+
+const BASE_PATH = process.env.BASE_PATH || "";
+
 const nextConfig = {
+  basePath: BASE_PATH,
+  assetPrefix: BASE_PATH,
   experimental: {
     esmExternals: "loose",
   },
@@ -10,6 +15,7 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   env: {
+    BASE_PATH: process.env.BASE_PATH || "",
     API_BASE_URL: process.env.API_BASE_URL,
     GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
@@ -22,6 +28,16 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   webpack: (config, { isServer }) => {
     config.resolve.fallback = { fs: false };
+    // 添加自定义 loader：编译时自动给硬编码静态资源路径加上 BASE_PATH 前缀
+    config.module.rules.push({
+      test: /\.(tsx?|jsx?)$/,
+      exclude: /node_modules/,
+      use: [
+        {
+          loader: path.resolve(__dirname, 'loaders/asset-path-loader.js'),
+        },
+      ],
+    });
     if (!isServer) {
       config.plugins.push(
         new CopyPlugin({

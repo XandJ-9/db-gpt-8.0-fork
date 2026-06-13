@@ -26,7 +26,8 @@ export function doExtraStyle({ cache, dir = 'antd-output', baseFileName = 'antd.
   const fileName = `${baseFileName}.${hash.substring(0, 8)}.css`;
   const fullpath = path.join(outputCssPath, fileName);
 
-  const res = `_next/static/css/${dir}/${fileName}`;
+  const basePath = process.env.BASE_PATH || '';
+  const res = `${basePath}/_next/static/css/${dir}/${fileName}`;
 
   if (fs.existsSync(fullpath)) return res;
 

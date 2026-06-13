@@ -1,4 +1,4 @@
-> 该项目原作者： https://github.com/eosphoros-ai/DB-GPT
+> 原项目 https://github.com/eosphoros-ai/DB-GPT ， 本项目只是基于原项目0.8.0版本的学习记录，添加了一个用户登录界面
 
 # <img src="./assets/LOGO_SMALL.png" alt="Logo" style="vertical-align: middle; height: 24px;" /> DB-GPT: Open-Source Agentic AI Data Assistant
 

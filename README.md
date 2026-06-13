@@ -1,3 +1,5 @@
+> 该项目原作者： https://github.com/eosphoros-ai/DB-GPT
+
 # <img src="./assets/LOGO_SMALL.png" alt="Logo" style="vertical-align: middle; height: 24px;" /> DB-GPT: Open-Source Agentic AI Data Assistant
 
 <p align="left">

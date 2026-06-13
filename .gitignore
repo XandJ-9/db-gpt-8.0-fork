@@ -164,12 +164,16 @@ thirdparty
 /web/yarn.lock
 
 .idea
-# next.js
+# Frontend build artifacts
 /web/.next/
 /web/out/
+/web/build/
+/web/.vercel/
+/web/next-env.d.ts
 
-# production
-/web/build
+# Exported frontend assets served by dbgpt-app. These are generated from
+# web/out and should not be edited or reviewed as source code.
+/packages/dbgpt-app/src/dbgpt_app/static/
 
 # debug
 /web/npm-debug.log*
@@ -182,7 +186,6 @@ thirdparty
 
 # typescript
 *.tsbuildinfo
-/web/next-env.d.ts
 
 # Ignore awel DAG visualization files
 /examples/**/*.gv
@@ -207,6 +210,3 @@ test_docs
 .qoder/
 .qwencode/
 .sisyphus/
-
-
-packages/dbgpt-app/src/dbgpt_app/static/**

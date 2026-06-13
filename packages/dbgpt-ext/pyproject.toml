@@ -52,8 +52,8 @@ datasource_oracle = [
 ]
 
 datasource_postgres = [
-    # "psycopg2", # In production, you can install psycopg2 instead of psycopg2-binary
-    "psycopg2-binary",
+    "psycopg2", # In production, you can install psycopg2 instead of psycopg2-binary
+    # "psycopg2-binary",
 ]
 datasource_clickhouse = [
     "clickhouse-connect",
